@@ -1,5 +1,6 @@
-import { ChevronDown, Code2, Layers3, Rocket } from "lucide-react";
+import { ChevronDown, Code2, Download, Layers3, Rocket } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { profile } from "../../data/profile";
 import SkillCard from "../ui/SkillCard";
 
 function Home() {
@@ -16,6 +17,9 @@ function Home() {
           <h2>{t("hero.name")}</h2>
           <p>{t("hero.role")}</p>
         </div>
+        <p className="mt-6 max-w-3xl text-base leading-7 text-paper/75 md:text-lg">
+          {t("hero.availability")}
+        </p>
 
         <div className="mt-12 grid w-full max-w-5xl gap-5 md:grid-cols-3">
           <SkillCard title={t("hero.cards.frontend")} icon={Code2} tone="cyan" delay="delay-100" />
@@ -23,9 +27,15 @@ function Home() {
           <SkillCard title={t("hero.cards.devops")} icon={Rocket} tone="red" delay="delay-300" />
         </div>
 
-        <a href="#projects" className="comic-button mt-12">
-          {t("hero.cta")}
-        </a>
+        <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <a href="#projects" className="comic-button">
+            {t("hero.cta")}
+          </a>
+          <a href={profile.resumeUrl} className="comic-button comic-button-alt" download>
+            <Download size={20} />
+            {t("hero.resume")}
+          </a>
+        </div>
 
         <a aria-label="Scroll to about section" className="scroll-cue" href="#about">
           <ChevronDown size={34} />

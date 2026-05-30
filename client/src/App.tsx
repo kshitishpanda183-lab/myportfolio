@@ -7,8 +7,10 @@ import Projects from "./components/sections/Projects";
 import Contact from "./components/sections/Contact";
 import Footer from "./components/layout/Footer";
 
+type Theme = "manga" | "comic";
+
 function App() {
-  const [theme, setTheme] = useState("manga");
+  const [theme, setTheme] = useState<Theme>("manga");
   const isLightComic = theme === "comic";
 
   function toggleTheme() {

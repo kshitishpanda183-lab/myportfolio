@@ -3,7 +3,7 @@ import Section from "../ui/Section";
 
 function About() {
   const { t } = useTranslation();
-  const highlights = t("about.highlights", { returnObjects: true });
+  const highlights = t("about.highlights", { returnObjects: true }) as string[];
 
   return (
     <Section id="about" title={t("about.title")}>
@@ -14,6 +14,9 @@ function About() {
           </p>
           <p className="mt-5 text-lg leading-8 text-paper/80">
             {t("about.detail")}
+          </p>
+          <p className="mt-6 border-l-4 border-action pl-4 text-base leading-7 text-paper/75">
+            {t("about.lookingFor")}
           </p>
         </article>
 

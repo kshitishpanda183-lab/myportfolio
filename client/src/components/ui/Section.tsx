@@ -1,4 +1,12 @@
-function Section({ id, title, children }) {
+import type { ReactNode } from "react";
+
+type SectionProps = {
+  id: string;
+  title: string;
+  children: ReactNode;
+};
+
+function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="relative mx-auto max-w-7xl px-4 py-24 lg:px-8">
       <div className="mb-10 flex items-end justify-between gap-4">

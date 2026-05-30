@@ -1,6 +1,7 @@
-import { Globe2, Menu, Palette, Sun, X } from "lucide-react";
+import { Download, Globe2, Menu, Palette, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { profile } from "../../data/profile";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -10,7 +11,12 @@ const navItems = [
   { label: "Contact", href: "#contact" }
 ];
 
-function Navbar({ isLightComic, onToggleTheme }) {
+type NavbarProps = {
+  isLightComic: boolean;
+  onToggleTheme: () => void;
+};
+
+function Navbar({ isLightComic, onToggleTheme }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { t, i18n } = useTranslation();
 
@@ -39,6 +45,10 @@ function Navbar({ isLightComic, onToggleTheme }) {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <a className="comic-button-small" href={profile.resumeUrl} download>
+            <Download size={17} />
+            {t("nav.resume")}
+          </a>
           <button
             aria-label="Change language"
             className="comic-button-small"
@@ -82,6 +92,15 @@ function Navbar({ isLightComic, onToggleTheme }) {
                 {item.label}
               </a>
             ))}
+            <a
+              className="inline-flex items-center gap-2 border border-white/10 bg-panel px-4 py-3 font-black uppercase text-paper"
+              href={profile.resumeUrl}
+              onClick={() => setIsOpen(false)}
+              download
+            >
+              <Download size={18} />
+              {t("nav.resume")}
+            </a>
             <button
               className="border border-white/10 bg-panel px-4 py-3 text-left font-black uppercase text-paper"
               onClick={toggleLanguage}
